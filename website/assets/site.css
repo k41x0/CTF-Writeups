@@ -67,3 +67,28 @@ footer p { margin: .3rem 0; }
 @media (max-width: 480px) { .home { width: calc(100% - 2rem); } .hero h1 { font-size: clamp(2rem, 9vw, 2.8rem); } }
 
 .taxonomy-links { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; padding-left: 1.25rem; }
+
+/* About: identity-driven editorial manifesto. */
+.about { width: min(100% - 3rem, 76rem); padding-block: 2rem 4rem; }
+.breadcrumb { align-items:center; gap:.65rem; color:var(--muted); font-size:.875rem; }
+nav a[aria-current="page"] { color:var(--signal); text-decoration:underline; }
+.about-hero { padding-block:clamp(2rem,6vw,5rem); border-bottom:1px solid var(--border); }
+.about-hero h1 { max-width:24ch; font-size:clamp(2rem,5vw,3.5rem); }
+.about-hero p:not(.eyebrow) { font-size:1.125rem; color:var(--muted); }
+.about-wordmark { font-size:clamp(5rem,16vw,12rem); font-weight:850; line-height:1; letter-spacing:-.09em; color:var(--blood); margin-block:1rem; }
+.about-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,15rem); gap:clamp(1.5rem,4vw,4rem); align-items:start; }
+.about-content { grid-column:1; grid-row:1; min-width:0; }
+.about-toc { grid-column:2; grid-row:1; position:sticky; top:1rem; display:block; padding-block:2rem; }
+.about-toc ol { padding-inline-start:1.25rem; margin:0; }
+.about-toc li { margin-block:.65rem; }
+.about-section { padding-block:clamp(2rem,5vw,3.5rem); border-bottom:1px solid var(--border); }
+.about-section h2 { margin-top:.5rem; font-size:clamp(1.75rem,3vw,2.25rem); }
+.about-section h3 { margin-top:1.8rem; font-size:1.3rem; }
+.about-section-2,.about-section-5 { background:var(--surface); padding-inline:clamp(1rem,3vw,2rem); }
+.about-section-2 h3,.about-section-4 h3 { border-top:1px solid var(--border); padding-top:1rem; }
+.about-section-3 ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; list-style:none; padding:0; }
+.about-section-3 li { border:1px solid var(--border); padding:1rem; border-radius:var(--radius); }
+.about-section-3 li strong { display:block; color:var(--signal); }
+.about-section-6 p:has(> strong:only-child) { font-size:clamp(1.25rem,3vw,1.8rem); color:var(--signal); line-height:1.45; }
+@media(max-width:760px){ .about-layout{display:flex;flex-direction:column;gap:0;} .about-toc{position:static;width:100%;border-bottom:1px solid var(--border);} .about-content{width:100%;} }
+@media(max-width:480px){ .about{width:calc(100% - 2rem);} .about-section-3 ul{grid-template-columns:1fr;} }
