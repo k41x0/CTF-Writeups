@@ -1,0 +1,5 @@
+# Production security policy
+
+Production releases block vulnerabilities affecting deployed browser assets or server-side runtime, and unclassified findings. Known build-only parser advisories are reported but do not block production releases. Classification is limited to the advisory IDs and dependency chain in scripts/evaluate-production-audit.mjs; new findings require exposure review. Audit errors fail closed. Any future Lighthouse audit remains strict. Build workflows are manually dispatched, with read-only permissions and separate deployment credentials. Never infer production exposure from npm severity alone. Reassess classification whenever build output or parser usage changes. For strict dependency remediation use SECURITY_POLICY=strict.
+
+CTF-Writeups currently omits unused parser dependencies. Exceptions are not a reason to restore them. Source reference: SEO-Playbook production security policy and evaluator, snapshot 90d32448f725623f351bb337bbdcc2fc87c49662. Reassess before adding parser dependencies or changing input trust boundaries.
