@@ -75,7 +75,7 @@ nav a[aria-current="page"] { color:var(--signal); text-decoration:underline; }
 .about-hero { padding-block:clamp(2rem,6vw,5rem); border-bottom:1px solid var(--border); }
 .about-hero h1 { max-width:24ch; font-size:clamp(2rem,5vw,3.5rem); }
 .about-hero p:not(.eyebrow) { font-size:1.125rem; color:var(--muted); }
-.about-wordmark { font-size:clamp(5rem,16vw,12rem); font-weight:850; line-height:1; letter-spacing:-.09em; color:var(--blood); margin-block:1rem; }
+.about-wordmark { font-size:clamp(5rem,16vw,12rem); font-weight:850; line-height:1; letter-spacing:-.09em; color:var(--accent); margin-block:1rem; }
 .about-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,15rem); gap:clamp(1.5rem,4vw,4rem); align-items:start; }
 .about-content { grid-column:1; grid-row:1; min-width:0; }
 .about-toc { grid-column:2; grid-row:1; position:sticky; top:1rem; display:block; padding-block:2rem; }
