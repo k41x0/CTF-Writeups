@@ -40,3 +40,26 @@ img { max-width: 100%; height: auto; border-radius: var(--radius); }
 footer { border-top: 1px solid var(--border); color: var(--muted); font-size: .875rem; }
 @media (max-width: 480px) { header, main, footer { width: calc(100% - 2rem); } header { align-items: flex-start; flex-direction: column; } nav { gap: .5rem 1rem; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+
+/* Root knowledge hub — dark only. */
+.home { width: min(100% - 3rem, 76rem); padding-block: 0; }
+.hero { padding-block: clamp(3rem, 8vw, 7rem); }
+.hero h1 { font-size: clamp(2.4rem, 5.3vw, 4rem); max-width: 19ch; line-height: 1.08; }
+.eyebrow, .ordinal { color: var(--signal); font: 600 .78rem/1.5 var(--mono); letter-spacing: .055em; text-transform: uppercase; }
+.tagline { color: var(--signal); font-weight: 650; font-size: clamp(1.05rem, 2vw, 1.3rem); }
+.lede { color: var(--muted); font-size: 1.125rem; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2rem; }
+.primary-action { background: var(--crimson); color: #fff; padding: .65rem 1.1rem; border-radius: var(--radius); font-weight: 650; text-decoration: none; }
+.primary-action:hover { text-decoration: underline; }
+.home-section { padding-block: clamp(2.5rem, 6vw, 4.5rem); border-top: 1px solid var(--border); }
+.home-section h2 { margin-top: .65rem; font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
+.scope { background: var(--surface); padding-inline: clamp(1rem, 4vw, 3rem); }
+.scope-list { margin-top: 2rem; }
+.scope-row { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 1rem; padding-block: 1.25rem; border-top: 1px solid var(--border); }
+.scope-row h3 { margin: 0; font-size: 1.25rem; }
+.scope-row p { margin-bottom: 0; color: var(--muted); }
+.method-list { display: grid; gap: .65rem; padding-left: 1.5rem; }
+.method-list li::marker { color: var(--signal); font-family: var(--mono); }
+footer { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem 2rem; }
+footer p { margin: .3rem 0; }
+@media (max-width: 480px) { .home { width: calc(100% - 2rem); } .hero h1 { font-size: clamp(2rem, 9vw, 2.8rem); } }
