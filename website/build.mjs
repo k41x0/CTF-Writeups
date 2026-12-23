@@ -1,3 +1,4 @@
+import {taxonomy} from './lib/taxonomy.mjs';
 import {homepage} from './lib/homepage.mjs';
 import {discover,render} from './lib/content.mjs';
 import fs from 'node:fs/promises';
@@ -17,16 +18,20 @@ const pages=[
 {route:'/404.html',title:'Page not found | CTF-Writeups',h1:'Page not found',description:'The requested resource could not be found.',body:'<p>Return to the homepage to find available resources.</p>',noindex:true}];
 const cases=await discover(path.join(root,'writeups'));
 const list=items=>'<ul>'+items.map(p=>'<li><a href="'+esc(base+p.route)+'">'+esc(p.h1)+'</a><p>'+esc(p.description)+'</p></li>').join('')+'</ul>';
+const registry=JSON.parse(await fs.readFile(path.join(here,'taxonomy.json'),'utf8'));
+const hubs=taxonomy({registry,cases,base,esc,list});
 if(cases.length){
  pages[0].description='An independent cybersecurity knowledge base by k41, documenting CTF challenges, security labs, technical experiments, and evidence-driven research.';
- pages.push({route:'/writeups/',title:'CTF Writeups & Security Labs | k41',h1:'Writeups',description:'Explore published practical cybersecurity case studies.',body:list(cases),schema:'CollectionPage'});
- pages.push(...cases.map(p=>({...p,title:p.title+' | k41',schema:'TechArticle',body:'<p><a href="'+esc(base+'/writeups/')+'">All writeups</a></p>'+p.body})));
+ pages.push({route:'/writeups/',title:'CTF Writeups & Security Labs | k41',h1:'Writeups',description:'Explore published practical cybersecurity case studies.',body:list(cases)+hubs.discovery,schema:'CollectionPage'});
+ pages.push(...cases.map(p=>({...p,title:p.title+' | k41',schema:'TechArticle',body:'<p><a href="'+esc(base+'/writeups/')+'">All writeups</a></p>'+p.body+hubs.caseLinks(p.id)})));
 }
-pages[0].body=homepage({base,esc,cases,list});
+pages.push(...hubs.pages);
+pages[0].body=homepage({base,esc,cases,list,discovery:hubs.discovery});
 const ids=new Set();for(const p of pages){if(ids.has(p.route))throw Error('Duplicate route');ids.add(p.route);}
 
 await fs.rm(out,{recursive:true,force:true});await fs.mkdir(path.join(out,'assets'),{recursive:true});
 await fs.copyFile(path.join(here,'assets/site.css'),path.join(out,'assets/site.css'));
+await fs.cp(path.join(here,'assets/fonts'),path.join(out,'assets/fonts'),{recursive:true});
 const nav=pages.filter(p=>['/','/writeups/','/about/','/editorial-policy/','/disclaimer/'].includes(p.route)).map(p=>'<a href="'+esc(base+p.route)+'">'+esc({'/':'Home','/writeups/':'Writeups','/about/':'About','/editorial-policy/':'Standards','/disclaimer/':'Disclaimer'}[p.route])+'</a>').join(' ');
 for(const p of pages){
  if(p.file){const lines=(await fs.readFile(path.join(root,p.file),'utf8')).trim().split(/\n\s*\n/);p.h1=lines.shift().replace(/^# /,'');p.body=await render(lines.join('\n\n'));}

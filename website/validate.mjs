@@ -11,3 +11,5 @@ const home=await fs.readFile(new URL('index.html',out),'utf8');
 for(const heading of ['Cybersecurity Through Practice','Beyond the Flag','Building the Knowledge Base','Responsible Research']) assert.ok(home.includes('<h2>'+heading+'</h2>'),heading);
 assert.match(home,/<title>CTF Writeups &amp; Practical Cybersecurity \| k41<\/title>/);
 assert.ok(!home.includes('light-mode'));
+
+for(const file of ['Geist-Variable.ttf','JetBrainsMono-Regular.woff2','Geist-OFL.txt','JetBrainsMono-OFL.txt']) assert.ok((await fs.stat(new URL('assets/fonts/'+file,out))).size>0);
